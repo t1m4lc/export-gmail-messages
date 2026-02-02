@@ -1,0 +1,275 @@
+/**
+ * Gmail Conversations Exporter - Styles
+ * Styles matching Gmail's native UI
+ */
+
+/* Export Button Container - matches Gmail toolbar buttons */
+.gmail-export-container {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 4px;
+  vertical-align: middle;
+}
+
+/* Export Button - Gmail native style */
+.gmail-export-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 18px;
+  background-color: transparent;
+  color: #5f6368;
+  font-family: 'Google Sans', Roboto, RobotoDraft, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.25px;
+  cursor: default;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+  user-select: none;
+  outline: none;
+}
+
+/* Hover state - Gmail style */
+.gmail-export-btn:not(:disabled):hover {
+  background-color: rgba(32, 33, 36, 0.059);
+}
+
+/* Active/pressed state */
+.gmail-export-btn:not(:disabled):active {
+  background-color: rgba(32, 33, 36, 0.122);
+}
+
+/* Disabled state */
+.gmail-export-btn:disabled {
+  color: #c4c7c5;
+  cursor: default;
+}
+
+.gmail-export-btn:disabled .gmail-export-icon svg {
+  fill: #c4c7c5;
+}
+
+/* Active state (conversations selected) - Gmail primary button style */
+.gmail-export-btn.active {
+  background-color: #c2e7ff;
+  color: #001d35;
+  cursor: pointer;
+}
+
+.gmail-export-btn.active:hover {
+  background-color: #a8d4f5;
+  box-shadow: 0 1px 3px 1px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.gmail-export-btn.active:active {
+  background-color: #8dc4eb;
+  box-shadow: none;
+}
+
+.gmail-export-btn.active .gmail-export-icon svg {
+  fill: #001d35;
+}
+
+/* Processing state */
+.gmail-export-btn.processing {
+  background-color: #e8f0fe;
+  color: #1967d2;
+  cursor: wait;
+}
+
+.gmail-export-btn.processing .gmail-export-icon svg {
+  fill: #1967d2;
+  animation: spin 1s linear infinite;
+}
+
+/* Success state */
+.gmail-export-btn.success {
+  background-color: #ceead6;
+  color: #0d652d;
+}
+
+.gmail-export-btn.success .gmail-export-icon svg {
+  fill: #0d652d;
+}
+
+/* Error state */
+.gmail-export-btn.error {
+  background-color: #fce8e6;
+  color: #c5221f;
+}
+
+.gmail-export-btn.error .gmail-export-icon svg {
+  fill: #c5221f;
+}
+
+/* Button icon container */
+.gmail-export-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.gmail-export-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: #5f6368;
+  transition: fill 0.2s;
+}
+
+/* Button text */
+.gmail-export-text {
+  font-weight: 500;
+}
+
+/* Button count badge */
+.gmail-export-count {
+  font-size: 12px;
+  font-weight: 400;
+  color: inherit;
+  opacity: 0.8;
+}
+
+/* Spin animation for processing */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Notification - Gmail snackbar style */
+.gmail-export-notification {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 288px;
+  max-width: 568px;
+  padding: 14px 16px;
+  border-radius: 4px;
+  background-color: #323232;
+  color: #fff;
+  font-family: 'Google Sans', Roboto, RobotoDraft, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: 0 3px 5px -1px rgba(0,0,0,.2), 0 6px 10px 0 rgba(0,0,0,.14), 0 1px 18px 0 rgba(0,0,0,.12);
+  z-index: 10000;
+  animation: slideUp 0.3s ease;
+}
+
+.gmail-export-notification.success {
+  background-color: #323232;
+}
+
+.gmail-export-notification.error {
+  background-color: #323232;
+}
+
+.gmail-export-notification.fade-out {
+  animation: slideDown 0.3s ease forwards;
+}
+
+.notification-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.notification-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.notification-icon.success svg {
+  fill: #81c995;
+}
+
+.notification-icon.error svg {
+  fill: #f28b82;
+}
+
+.notification-message {
+  flex: 1;
+  color: #fff;
+  line-height: 20px;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  color: #8ab4f8;
+  font-family: 'Google Sans', Roboto, RobotoDraft, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0 8px;
+  margin: -8px -8px -8px 0;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.25px;
+}
+
+.notification-close:hover {
+  background-color: rgba(138, 180, 248, 0.12);
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .gmail-export-btn .gmail-export-text,
+  .gmail-export-btn .gmail-export-count {
+    display: none;
+  }
+  
+  .gmail-export-btn {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  .gmail-export-notification {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    min-width: auto;
+  }
+}
